@@ -1,0 +1,273 @@
+// .main{
+//     background-color: whitesmoke;
+//     display:flex;
+//     flex-direction: column;
+//     height:100vh;
+//     text-decoration: none;
+//     justify-content: space-between;
+//     width: 9.5rem;
+//     border-color: black;
+//     position: fixed;
+//     z-index: 999;;
+// }
+// span{
+// font-size:24px;
+// font-weight:bold;
+// margin-top:10px;
+// }
+// .sub1 {
+//     display: flex;
+//     flex-direction: column;
+//     color:black;
+//     gap: 2rem;
+//     a{
+//         text-decoration: none;
+//         color: black;
+//     }
+// }
+// .sub2 a{
+//     text-decoration: none;
+//     color:black;
+//     margin-bottom: 1.5rem;
+// }
+// .nav{
+//     display: flex;
+//     gap:10px;
+//     align-items: center;
+//     &:hover{
+//         color:maroon;
+//     }
+// }
+
+
+
+
+//   @media (max-width: 1024px) {
+
+//     .nav span,
+//     .logo {
+//       display: none;
+//     }
+//   }
+
+//   @media (max-width: 768px) {
+//     flex-direction: row;
+//     height: 4rem;
+//     width: 100%;
+//     border-right: none;
+//     border-top: 1px solid #ddd;
+//     bottom: 0;
+//     position: fixed;
+//     align-items: center;
+//     justify-content: space-around;
+//     padding: 0.5rem 0;
+//     background-color: #fff;
+
+//     .sub1,
+//     .sub2 {
+//       flex-direction: row;
+//       gap: 2rem;
+//     }
+
+//     .logo {
+//       display: none;
+//     }
+//   }
+// }
+
+// .logo {
+//   font-size: 1.5rem;
+//   font-weight: bold;
+//   margin-bottom: 2rem;
+// }
+
+// .sub1 {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1.5rem;
+
+//   a {
+//     text-decoration: none;
+//     color: black;
+//   }
+// }
+
+// .sub2 {
+//   display: flex;
+//   flex-direction: column;
+//   margin-bottom: 1.5rem;
+
+//   a {
+//     text-decoration: none;
+//     color: black;
+//   }
+// }
+
+// .nav {
+//   display: flex;
+//   align-items: center;
+//   gap: 10px;
+//   font-size: 1rem;
+//   font-weight: 500;
+//   transition: color 0.2s ease;
+
+//   &:hover {
+//     color: maroon;
+//   }
+
+//   &.active {
+//     color: maroon;
+//   }
+// }
+
+// /* Mobile specific adjustments */
+// @media (max-width: 480px) {
+//   .main {
+//     padding: 0;
+//     height: 3.8rem;
+//   }
+
+//   .nav {
+//     flex-direction: column;
+//     gap: 4px;
+//     font-size: 0.75rem;
+
+//     span {
+//       display: none;
+//     }
+//   }
+
+//   .sub1,
+//   .sub2 {
+//     gap: 1rem;
+//   }
+// }
+
+
+
+.main {
+  background-color: whitesmoke;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  text-decoration: none;
+  justify-content: space-between;
+  width: 9.5rem;
+  border-color: black;
+  position: fixed;
+  z-index: 999;
+}
+
+span {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* -------- Sub Sections -------- */
+.sub1 {
+  display: flex;
+  flex-direction: column;
+  color: black;
+  gap: 2rem;
+}
+
+.sub1 a {
+  text-decoration: none;
+  color: black;
+}
+
+.sub2 {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.sub2 a {
+  text-decoration: none;
+  color: black;
+  margin-bottom: 1.5rem;
+}
+
+/* -------- Nav Item -------- */
+.nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav:hover {
+  color: maroon;
+}
+
+.nav.active {
+  color: maroon;
+}
+
+/* -------- Logo -------- */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+/* -------- Tablet Responsive -------- */
+@media (max-width: 1024px) {
+  .nav span,
+  .logo {
+    display: none;
+  }
+}
+
+/* -------- Mobile Responsive (≤768px) -------- */
+@media (max-width: 768px) {
+  .main {
+    flex-direction: row;
+    height: 4rem;
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid #ddd;
+    bottom: 0;
+    position: fixed;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    background-color: #fff;
+  }
+
+  .sub1,
+  .sub2 {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .logo {
+    display: none;
+  }
+}
+
+/* -------- Extra Small Devices (≤480px) -------- */
+@media (max-width: 480px) {
+  .main {
+    padding: 0;
+    height: 3.8rem;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+
+  .nav span {
+    display: none;
+  }
+
+  .sub1,
+  .sub2 {
+    gap: 1rem;
+  }
+}

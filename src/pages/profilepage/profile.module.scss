@@ -1,0 +1,273 @@
+
+.appContainer {
+  display: flex;
+  justify-content: center;
+  background-color: #fafafa;
+  min-height: 100vh;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.profileMain {
+  width: 935px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- HEADER SECTION ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.profilePicContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profilePicture {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid #dbdbdb;
+  object-fit: cover;
+}
+
+.userInfo {
+  flex: 1;
+}
+
+.usernameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usernameRow h1 {
+  font-size: 24px;
+  font-weight: 300;
+}
+
+.actionButton {
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.followingBtn {
+  background-color: #efefef;
+}
+
+.messageBtn {
+  background-color: #efefef;
+}
+
+.addUserIcon {
+  cursor: pointer;
+}
+
+.stats {
+  display: flex;
+  gap: 30px;
+  margin: 20px 0;
+  font-size: 16px;
+}
+
+.stats li {
+  list-style: none;
+}
+
+.bio {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.followedByDot {
+  color: gray;
+  margin-right: 5px;
+}
+
+/* ---------- HIGHLIGHTS SECTION ---------- */
+.highlights {
+  display: flex;
+  gap: 25px;
+  justify-content: flex-start;
+  margin: 30px 0;
+}
+
+.highlightItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.highlightCircle {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 1.5px solid #dbdbdb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: white;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.highlightCircle:hover {
+  transform: scale(1.05);
+}
+
+.highlightImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.highlightLabel {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* ---------- TABS SECTION ---------- */
+.tabs {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #dbdbdb;
+  border-bottom: 1px solid #dbdbdb;
+  margin-top: 20px;
+}
+
+.tabItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 15px 30px;
+  font-size: 12px;
+  color: #8e8e8e;
+  cursor: pointer;
+  font-weight: 600;
+  border-top: 1px solid transparent;
+  transition: color 0.2s ease;
+}
+
+.tabItem:hover {
+  color: black;
+}
+
+.active {
+  border-top: 1px solid black;
+  color: black;
+}
+
+/* ---------- POSTS GRID ---------- */
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.post {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.post img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  display: block;
+}
+
+.postOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: white;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+.post:hover .postOverlay {
+  opacity: 1;
+}
+
+.emptyTabMessage {
+  text-align: center;
+  color: #8e8e8e;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* ---------- FLOATING MESSAGE BUBBLE ---------- */
+.messagesBubble {
+  position: fixed;
+  bottom: 30px;
+  right: 40px;
+  background-color: #0095f6;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.messagesBubble:hover {
+  background-color: #0078d4;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .profileMain {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .stats {
+    justify-content: center;
+  }
+
+  .highlights {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .postsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

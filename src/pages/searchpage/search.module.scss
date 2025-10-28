@@ -1,0 +1,147 @@
+/* search.module.scss */
+
+/* Main layout for the two panels */
+.mainContainer {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    border: 1px solid #dbdbdb; /* Light border for the whole structure */
+    min-height: 100vh; /* Set a minimum height for visibility */
+}
+
+/* Left Panel: Search and Results */
+.searchPanel {
+    width: 350px; /* Fixed width for the search panel */
+    padding: 15px;
+    border-right: 1px solid #dbdbdb;
+    background-color: #fafafa;
+}
+
+.searchInput {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box; /* Include padding in the element's total width/height */
+}
+
+.searchResultsList {
+    max-height: calc(70vh - 70px); /* Adjust based on your header/input height */
+    overflow-y: auto;
+}
+
+.userResult {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.userResult:hover {
+    background-color: #eeeeee;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.username {
+    font-weight: 600;
+    color: #262626;
+}
+
+.noResults, .initialMessage {
+    padding: 15px;
+    color: #8e8e8e;
+    text-align: center;
+}
+
+/* Right Panel: Posts */
+.dataPanel {
+    flex-grow: 1; /* Takes up the remaining space */
+    padding: 20px;
+    background-color: white;
+}
+
+.panelTitle {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #262626;
+    border-bottom: 1px solid #efefef;
+    padding-bottom: 10px;
+}
+
+.postsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive grid for posts */
+    gap: 20px;
+}
+
+.postCard {
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.postHeader {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #efefef;
+}
+
+.postAvatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.postUsername {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.postImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.postFooter {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.caption {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    color: #8e8e8e;
+    font-size: 12px;
+}
+
+.timeAgo {
+    margin-left: auto;
+}
+
+.noPostsMessage {
+    color: #8e8e8e;
+    padding: 50px;
+    text-align: center;
+    font-style: italic;
+}

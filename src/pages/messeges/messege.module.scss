@@ -1,0 +1,411 @@
+/* messege.module.scss */
+
+.appContainer {
+  display: flex;
+  height: 100vh;
+  background-color: #fff;
+  border: 1px solid #dbdbdb;
+  width: calc(100vw - 11rem);
+  margin-left: 9.7rem;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* -------------------- SIDEBAR -------------------- */
+.sidebar {
+  width: 70px;
+  border-right: 1px solid #dbdbdb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1rem;
+  background: #fff;
+}
+
+.sidebarTop {
+  margin-bottom: 1.5rem;
+}
+
+.sidebarAvatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.sidebarMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebarIcon {
+  font-size: 1.3rem;
+  color: #262626;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.sidebarIcon:hover {
+  transform: scale(1.2);
+}
+
+.activeIcon {
+  color: #0095f6;
+}
+
+/* -------------------- LEFT PANEL -------------------- */
+.leftPanel {
+  width: 400px;
+  border-right: 1px solid #dbdbdb;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.profileName {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1rem;
+}
+
+.downIcon {
+  font-size: 0.8rem;
+}
+
+.plusIcon {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.searchIcon {
+  margin-right: 8px;
+  color: #8e8e8e;
+}
+
+.status {
+  display: flex;
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #dbdbdb;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.storyItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  text-align: center;
+}
+
+.storyAvatar img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid #dbdbdb;
+  object-fit: cover;
+}
+
+.noteAvatar {
+  position: relative;
+}
+
+.noteAvatar img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid #0095f6;
+}
+
+.notePlus {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: #0095f6;
+  color: white;
+  border-radius: 50%;
+  padding: 3px;
+  font-size: 0.6rem;
+}
+
+.storyUsername {
+  font-size: 0.75rem;
+  color: #262626;
+  margin-top: 5px;
+  width: 60px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* --------------- Chats Section ---------------- */
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+}
+
+.messagesHeader {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.requestsLink {
+  color: #0095f6;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chats {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chatItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chatItem:hover {
+  background: #fafafa;
+}
+
+.chatItemSelected {
+  background: #f0f0f0;
+}
+
+.chatAvatar img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.chatInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatUsername {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.chatMessage,
+.chatNewMessage {
+  font-size: 0.8rem;
+  color: #8e8e8e;
+}
+
+.chatNewMessage {
+  font-weight: 500;
+  color: #0095f6;
+}
+
+.likedIcon {
+  color: #ed4956;
+}
+
+/* -------------------- RIGHT PANEL -------------------- */
+.rightPanel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.messageIconContainer {
+  width: 90px;
+  height: 90px;
+  border: 2px solid #dbdbdb;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.messageIcon {
+  font-size: 2rem;
+  color: #262626;
+}
+
+.emptyHeader {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.emptyText {
+  color: #8e8e8e;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.sendButton {
+  background: #0095f6;
+  color: white;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ---------------- Chat View ----------------- */
+.chatView {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #dbdbdb;
+}
+
+.chatProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chatHeaderAvatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+.chatHeaderUsername {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.chatActions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.chatActionIcon {
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.messageArea {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: #fafafa;
+}
+
+.messageBubble {
+  max-width: 60%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  position: relative;
+  display: inline-block;
+}
+
+.messageBubbleReceiver {
+  background-color: #e9ecef;
+  align-self: flex-start;
+}
+
+.messageBubbleSender {
+  background-color: #0095f6;
+  color: white;
+  align-self: flex-end;
+}
+
+.messageTime {
+  font-size: 0.7rem;
+  color: #8e8e8e;
+  margin-top: 2px;
+  display: block;
+  text-align: right;
+}
+
+.chatInputBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #dbdbdb;
+  padding: 0.6rem 1rem;
+  background-color: white;
+}
+
+.chatInputBar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: #fafafa;
+  border-radius: 20px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+.cameraButton,
+.sendTextButton {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #0095f6;
+  font-weight: 600;
+}
+
+.chatInputIcon {
+  color: #8e8e8e;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+
+
+
+
+

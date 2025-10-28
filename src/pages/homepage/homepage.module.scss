@@ -1,0 +1,374 @@
+
+
+// --- Variables & Mixins (Optional but Recommended) ---
+$primary-text: #262626;
+$secondary-text: #8e8e8e;
+$border-color: #dbdbdb;
+$red-heart: #ed4956;
+$story-border: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin text-overflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// --- 1. Main Layout & Container ---
+.home {
+  max-width: 600px; // Standard width for a mobile feed on desktop
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #fafafa; // Light gray background
+  padding-top: 1px; // Fixes margin collapse issue with sticky header
+}
+
+// --- 2. Stories Section (Status) ---
+.status {
+  position: sticky; // Keeps stories visible at the top
+  top: 0;
+  z-index: 10;
+  display: flex;
+  overflow-x: scroll; // Allows horizontal scrolling
+  padding: 10px 0;
+  background-color: white;
+  border-bottom: 1px solid $border-color;
+  
+  // Hides the scrollbar but keeps scrolling functional
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; // IE and Edge
+  scrollbar-width: none; // Firefox
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 8px;
+  cursor: pointer;
+  flex-shrink: 0; // Prevents stories from shrinking
+  width: 75px; // Fixed width for each story item
+}
+
+.avatarWrapper {
+  $size: 66px;
+  width: $size;
+  height: $size;
+  @include flex-center;
+  border-radius: 50%;
+  padding: 3px;
+  
+  // The iconic Instagram story border
+  background-image: $story-border; 
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white; // Inner white border for the story effect
+  }
+}
+
+.storyUsername {
+  font-size: 12px;
+  color: $primary-text;
+  margin-top: 5px;
+  max-width: 66px;
+  @include text-overflow; // Truncates long usernames
+}
+
+// --- 3. Feed & Post Section ---
+.feed {
+  padding-top: 10px; // Space between stories and the first post
+}
+
+.post {
+  background-color: white;
+  border: 1px solid $border-color;
+  margin-bottom: 20px;
+  // On a real mobile app, this would span the whole screen, but this looks better on a web simulation.
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.postAvatarWrapper {
+  $size: 30px;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 10px;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.postUsername {
+  font-size: 14px;
+  font-weight: 600; // Semi-bold like Instagram
+  color: $primary-text;
+}
+
+.postImage {
+  width: 100%;
+  height: auto;
+  display: block; // Removes extra space below the image
+  object-fit: cover;
+}
+
+// --- 4. Post Actions (Icons) ---
+.postActions {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px 0 15px; // Padding for the icons area
+  
+  .icon, .likedIcon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 15px;
+    color: $primary-text;
+    transition: transform 0.1s ease-in-out;
+    
+    &:hover {
+      opacity: 0.7;
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+  
+  .likedIcon {
+    color: $red-heart; // Red color for the liked heart
+  }
+  
+  // Share icon (FaPaperPlane) should be the last one
+  :nth-child(3) {
+    margin-right: auto; // Pushes the share icon to the right if we had a save icon
+  }
+}
+
+// --- 5. Post Content (Likes, Caption, Comments) ---
+.likesCount {
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary-text;
+  padding: 5px 15px 0 15px;
+}
+
+.caption {
+  font-size: 14px;
+  color: $primary-text;
+  padding: 0 15px 5px 15px;
+  
+  .captionUsername {
+    font-weight: 600;
+    margin-right: 5px;
+  }
+}
+
+.commentsList {
+  padding: 0 15px;
+  
+  .viewComments {
+    font-size: 14px;
+    color: $secondary-text;
+    margin-bottom: 3px;
+    cursor: pointer;
+  }
+  
+  .lastComment {
+    font-size: 14px;
+    color: $primary-text;
+    margin-bottom: 5px;
+
+    & > strong { // Style for the 'User' part of the last comment
+        font-weight: 600;
+    }
+  }
+}
+
+.timeAgo {
+  display: block;
+  font-size: 10px;
+  color: $secondary-text;
+  text-transform: uppercase;
+  padding: 5px 15px 10px 15px;
+  border-bottom: 1px solid $border-color;
+}
+
+
+// --- 6. Comment Form ---
+.commentForm {
+  display: flex;
+  padding: 10px 15px;
+  border-top: 1px solid $border-color;
+  
+  input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    padding: 5px 0;
+    font-size: 14px;
+    color: $primary-text;
+    
+    &::placeholder {
+      color: $secondary-text;
+    }
+  }
+  
+  button {
+    background: none;
+    border: none;
+    color: #0095f6; // Instagram's primary blue
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    padding-left: 10px;
+    
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+
+// --- 7. Share Options Modal (Component: ShareOptions) ---
+.shareOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); // Dark overlay
+  @include flex-center;
+  z-index: 100;
+}
+
+.shareCard {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slide-up 0.3s ease-out forwards; // Simple animation
+  
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 20px;
+    margin: 0;
+    text-align: center;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    li {
+      padding: 12px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      color: $primary-text;
+      border-bottom: 1px solid $border-color;
+      
+      &:hover {
+        background-color: #f0f0f0;
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+  
+  button {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ed4956; // Red color for a dismiss action
+    background: none;
+    border: none;
+    border-top: 1px solid $border-color;
+    cursor: pointer;
+    border-radius: 0 0 12px 12px;
+    
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100px);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+
+
+
+// .home{
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: center;
+//     align-items: center;
+//     gap:2px;
+// }
+// .image{
+//     height: 45px;
+//     width: 45px;
+//     border-radius: 50%;
+//     border:3px solid black;
+//     object-fit: cover;
+//     &:hover{
+//         cursor: pointer;
+//     }
+// }
+// .status{
+//     display: flex;
+//     justify-content: space-between;
+//     text-align: center;
+//     overflow-x: scroll;
+//     gap:3rem
+// }
+// .storyUsername {
+// //   font-size: 12px;
+// //   color: $primary-text;
+// //   margin-top: 5px;
+// //   max-width: 66px;
+// //   @include text-overflow; // Truncates long usernames
+// // }
+// font-size: 12px;
+// color:black;
+// margin-top: 5px;
+// max-width: 66px;
+//   white-space: nowrap;
+//   overflow: hidden;
+//   text-overflow: ellipsis;
+// }
